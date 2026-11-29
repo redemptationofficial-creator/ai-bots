@@ -3,241 +3,309 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI-боты для бизнеса — AMM Studio</title>
-    <meta name="description" content="Чат-боты, которые отвечают клиентам 24/7, принимают заявки и передают данные в CRM. Для салонов, клиник, сервисов.">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>AI-боты для бизнеса</title>
+    <meta name="description" content="AI-боты для бизнеса. Клиент пишет в 3 часа ночи — утром у вас готовая заявка. Вы спите — бот продаёт.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-        :root{--teal:#00E5CC;--teal-glow:rgba(0,229,204,0.3);--bg:#0a0a0a;--text:#ffffff;--muted:#888888;--border:rgba(0,229,204,0.15);}
-        *{margin:0;padding:0;box-sizing:border-box;}
-        body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;line-height:1.6;font-weight:400;font-size:18px;}
-        h1,h2,h3{font-weight:700;color:var(--text);line-height:1.1;}
-        h1{font-size:4.5rem;}
-        h2{font-size:3rem;margin-bottom:2rem;}
-        h3{font-size:1.5rem;margin-bottom:1rem;}
-        .w{max-width:1400px;margin:0 auto;padding:0 40px;}
-        .btn{display:inline-block;background:var(--teal);color:#0a0a0a;padding:18px 48px;text-decoration:none;font-weight:600;border-radius:50px;transition:.3s;font-size:1rem;letter-spacing:.5px;border:none;cursor:pointer;}
-        .btn:hover{background:#00ffdd;transform:translateY(-2px);box-shadow:0 10px 30px var(--teal-glow);}
-        .btn-outline{background:transparent;color:var(--teal);border:2px solid var(--teal);}
-        .btn-outline:hover{background:var(--teal);color:#0a0a0a;}
+    :root {
+        --bg: #0a0a0a;
+        --bg-card: #1a1a1a;
+        --purple: #9B59B6;
+        --purple-dark: #8E44AD;
+        --text: #e0e0e0;
+        --muted: #888888;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Inter', sans-serif;
+        font-size: 1.15rem;
+        line-height: 1.7;
+    }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 4rem 0; }
 
-        header{position:fixed;top:0;left:0;width:100%;z-index:100;padding:20px 40px;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,10,0.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);}
-        .logo{font-size:1.8rem;font-weight:700;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:8px;}
-        .logo span{color:var(--teal);}
-        nav{display:flex;gap:30px;align-items:center;}
-        nav a{color:var(--text);text-decoration:none;font-size:.95rem;transition:.3s;}
-        nav a:hover{color:var(--teal);}
+    .hero {
+        background: linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 100%);
+        text-align: center;
+        padding: 6rem 0;
+    }
+    .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #9B59B6, #8E44AD);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .subtitle {
+        font-size: 1.5rem;
+        color: var(--muted);
+        margin-bottom: 2rem;
+    }
+    .cta-button {
+        display: inline-block;
+        padding: 1rem 2rem;
+        background: linear-gradient(135deg, #9B59B6, #8E44AD);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(155, 89, 182, 0.5);
+    }
 
-        .hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:120px 40px 80px;overflow:hidden;}
-        .hero::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle at 70% 50%,rgba(0,229,204,0.08) 0%,transparent 50%);pointer-events:none;}
-        .hero-content{max-width:600px;position:relative;z-index:2;}
-        .hero h1{font-size:4.5rem;margin-bottom:1.5rem;}
-        .hero h1 span{color:var(--teal);}
-        .hero p{font-size:1.3rem;color:var(--muted);margin-bottom:2.5rem;max-width:500px;}
-        .hero-stats{display:flex;gap:40px;margin-top:3rem;}
-        .stat{text-align:left;}
-        .stat-num{font-size:2.5rem;font-weight:700;color:var(--teal);display:block;}
-        .stat-label{font-size:.9rem;color:var(--muted);}
+    .how-it-works { background: var(--bg); }
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+    .step {
+        background: var(--bg-card);
+        padding: 2rem;
+        border-radius: 12px;
+        border: 1px solid rgba(155, 89, 182, 0.3);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .step:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 30px rgba(155, 89, 182, 0.3);
+    }
+    .icon {
+        width: 48px;
+        height: 48px;
+        color: var(--purple);
+        margin-bottom: 1rem;
+    }
 
-        section{padding:100px 40px;border-bottom:1px solid var(--border);}
-        section h2{text-align:left;margin-bottom:3rem;}
-        .section-label{font-size:.9rem;color:var(--teal);letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem;display:block;}
+    .pricing { background: linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 100%); }
+    .pricing-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+    .card {
+        background: var(--bg-card);
+        padding: 2rem;
+        border-radius: 12px;
+        border: 1px solid rgba(155, 89, 182, 0.3);
+        text-align: center;
+    }
+    .card.featured {
+        border: 2px solid var(--purple);
+        transform: scale(1.05);
+    }
+    .price {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--purple);
+        margin: 1rem 0;
+    }
+    .card ul {
+        list-style: none;
+        margin: 2rem 0;
+        text-align: left;
+    }
+    .card ul li {
+        padding: 0.5rem 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .card ul li i { color: var(--purple); }
+    .button {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        background: var(--purple);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: background 0.3s;
+    }
+    .button:hover { background: var(--purple-dark); }
 
-        .problems{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;}
-        .problem{background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:12px;padding:40px;transition:.3s;}
-        .problem:hover{border-color:var(--teal);transform:translateY(-5px);}
-        .problem h3{color:var(--teal);font-size:1.4rem;margin-bottom:1rem;}
-        .problem p{color:var(--muted);font-size:1rem;line-height:1.6;}
+    .cases { background: var(--bg); }
+    .case-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+    .case {
+        background: var(--bg-card);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(155, 89, 182, 0.3);
+    }
+    .case img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+    .case h3 {
+        padding: 1rem 1rem 0.5rem;
+        color: var(--purple);
+    }
+    .case p {
+        padding: 0 1rem 1rem;
+        color: var(--muted);
+    }
 
-        .solutions{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
-        .solution{background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:12px;padding:40px;transition:.3s;}
-        .solution:hover{border-color:var(--teal);transform:translateY(-5px);}
-        .solution h3{color:var(--teal);font-size:1.3rem;margin-bottom:1rem;}
-        .solution p{color:var(--muted);font-size:1rem;line-height:1.6;}
+    .final-cta {
+        background: linear-gradient(135deg, #1a0a1a 0%, #0a0a0a 100%);
+        text-align: center;
+        padding: 6rem 0;
+    }
+    .final-cta h2 { margin-bottom: 1rem; }
+    .final-cta p { color: var(--muted); margin-bottom: 2rem; }
 
-        .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
-        .plan{background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:12px;padding:40px;text-align:center;transition:.3s;}
-        .plan:hover{border-color:var(--teal);transform:translateY(-5px);}
-        .plan.featured{border-color:var(--teal);background:rgba(0,229,204,0.05);}
-        .plan h3{font-size:1.3rem;margin-bottom:1rem;}
-        .plan .price{font-size:2.5rem;color:var(--teal);font-weight:700;margin-bottom:1.5rem;}
-        .plan .price span{font-size:1rem;color:var(--muted);}
-        .plan ul{list-style:none;text-align:left;margin-bottom:2rem;}
-        .plan ul li{padding:.5rem 0;color:var(--muted);font-size:.95rem;}
-        .plan ul li::before{content:'✓';color:var(--teal);margin-right:10px;font-weight:700;}
+    footer {
+        background: var(--bg-card);
+        padding: 2rem 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+    }
+    footer a { color: var(--purple); text-decoration: none; }
 
-        .cta{text-align:center;padding:120px 40px;}
-        .cta h2{font-size:3.5rem;margin-bottom:1.5rem;}
-        .cta p{font-size:1.3rem;color:var(--muted);margin-bottom:3rem;max-width:600px;margin-left:auto;margin-right:auto;}
-
-        footer{padding:60px 40px;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);}
-        footer a{color:var(--teal);text-decoration:none;}
-
-        @media(max-width:968px){.hero{flex-direction:column;padding:120px 20px 60px;}.hero-content{max-width:100%;}.hero h1{font-size:2.8rem;}.hero-stats{flex-direction:column;gap:20px;}section{padding:60px 20px;}h2{font-size:2rem;}.problems,.solutions,.pricing{grid-template-columns:1fr;}}
+    @media (max-width: 640px) {
+        .hero h1 { font-size: 2.4rem; }
+        .subtitle { font-size: 1.15rem; }
+        .card.featured { transform: none; }
+    }
     </style>
 </head>
 <body>
 
-<header>
-    <a href="#" class="logo">AMM<span>.</span> AI</a>
-    <nav>
-        <a href="#problems">Проблемы</a>
-        <a href="#solutions">Решения</a>
-        <a href="#pricing">Тарифы</a>
-        <a href="#contact">Контакт</a>
-        <a href="https://t.me/Michail7874" class="btn" style="padding:12px 32px;font-size:.9rem;">Заказать бота</a>
-    </nav>
-</header>
-
+<!-- Hero -->
 <section class="hero">
-    <div class="hero-content">
-        <h1>AI-боты,<br>которые<br><span>продают за вас</span></h1>
-        <p>Клиенты пишут ночью, а вы отвечаете утром? Пропустили звонок — потеряли заказ? Бот отвечает 24/7, принимает заявки, передаёт в CRM.</p>
-        <a href="https://t.me/Michail7874" class="btn">Обсудить проект</a>
-        <div style="margin-top:2.5rem;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:20px;max-width:420px;">
-            <div style="background:rgba(0,229,204,0.1);border:1px solid var(--teal);border-radius:12px;padding:12px 16px;margin-bottom:10px;color:var(--text);font-size:1rem;">Клиент: Сколько стоит стрижка?</div>
-            <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:12px 16px;color:var(--muted);font-size:1rem;margin-left:auto;max-width:80%;">Бот: 1200 ₽, есть окно сегодня в 17:00. Записать?</div>
-        </div>
-        <div class="hero-stats">
-            <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">ответы клиентам</span></div>
-            <div class="stat"><span class="stat-num">0</span><span class="stat-label">пропущенных заявок</span></div>
-            <div class="stat"><span class="stat-num">+30%</span><span class="stat-label">к продажам</span></div>
-        </div>
+    <div class="container">
+        <h1>AI-боты для бизнеса</h1>
+        <p class="subtitle">Клиент пишет в 3 часа ночи — утром у вас готовая заявка. Вы спите — бот продаёт.</p>
+        <a href="https://t.me/SoulCodeAssistant_bot" class="cta-button">Попробовать бесплатно</a>
     </div>
 </section>
 
-<section id="problems">
-    <div class="w">
-        <span class="section-label">Проблемы</span>
-        <h2>Что болит у бизнеса</h2>
-        <div class="problems">
-            <div class="problem">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00E5CC" stroke-width="1.5" style="margin-bottom:1rem;">
-                    <circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>
-                </svg>
-                <h3>Клиенты уходят к тем, кто отвечает быстрее</h3>
-                <p>Вы спите — клиент пишет конкуренту. Вы в дороге — заявка остывает. Скорость ответа = деньги.</p>
+<!-- Как это работает -->
+<section class="how-it-works">
+    <div class="container">
+        <h2>Как это работает</h2>
+        <div class="steps">
+            <div class="step">
+                <i data-lucide="message-circle" class="icon"></i>
+                <h3>1. Клиент пишет</h3>
+                <p>В Telegram, WhatsApp, ВК — куда угодно. Бот отвечает мгновенно, 24/7.</p>
             </div>
-            <div class="problem">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00E5CC" stroke-width="1.5" style="margin-bottom:1rem;">
-                    <circle cx="12" cy="12" r="9"/><path d="M12 12h.01"/>
-                </svg>
-                <h3>Менеджеры не тянут поток</h3>
-                <p>Один человек физически не может отвечать 50 клиентам одновременно. Нанять второго — дорого.</p>
+            <div class="step">
+                <i data-lucide="brain" class="icon"></i>
+                <h3>2. ИИ понимает</h3>
+                <p>Не шаблонные ответы. Бот читает вопрос, понимает контекст, даёт точный ответ.</p>
             </div>
-            <div class="problem">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00E5CC" stroke-width="1.5" style="margin-bottom:1rem;">
-                    <circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>
-                </svg>
-                <h3>Заявки теряются в мессенджерах</h3>
-                <p>WhatsApp, Telegram, сайт, соцсети — всё вразнобой. Менеджер забывает, клиент не дожидается.</p>
-            </div>
-            <div class="problem">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00E5CC" stroke-width="1.5" style="margin-bottom:1rem;">
-                    <circle cx="12" cy="12" r="9"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/>
-                </svg>
-                <h3>Скрипты «выберите пункт меню» бесят</h3>
-                <p>Старые боты отвечают шаблонами. Клиент чувствует робота и уходит. Нужен живой диалог.</p>
+            <div class="step">
+                <i data-lucide="credit-card" class="icon"></i>
+                <h3>3. Клиент платит</h3>
+                <p>Бот принимает оплату, оформляет заявку, передаёт в CRM. Вы получаете деньги.</p>
             </div>
         </div>
     </div>
 </section>
 
-<section id="solutions">
-    <div class="w">
-        <span class="section-label">Решения</span>
-        <h2>Что делает бот</h2>
-        <div class="solutions">
-            <div class="solution">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00E5CC" stroke-width="1.5" style="margin-bottom:1rem;">
-                    <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/>
-                </svg>
-                <h3>Отвечает мгновенно</h3>
-                <p>24/7, без выходных, без обедов. Клиент получает ответ за 3 секунды, а не через 3 часа.</p>
-            </div>
-            <div class="solution">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00E5CC" stroke-width="1.5" style="margin-bottom:1rem;">
-                    <circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>
-                </svg>
-                <h3>Принимает заявки</h3>
-                <p>Запись, консультация, расчёт — всё через диалог. Данные уходят в CRM автоматически.</p>
-            </div>
-            <div class="solution">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00E5CC" stroke-width="1.5" style="margin-bottom:1rem;">
-                    <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.4-4.1-1L3 21l2-5.4a8.5 8.5 0 1 1 16-4.1z"/>
-                </svg>
-                <h3>Говорит как человек</h3>
-                <p>AI-модель, а не скрипт. Помнит контекст, отвечает в вашем стиле, не бесит шаблонами.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="pricing">
-    <div class="w">
-        <span class="section-label">Тарифы</span>
-        <h2>Сколько стоит</h2>
-        <div class="pricing">
-            <div class="plan">
+<!-- Тарифы -->
+<section class="pricing">
+    <div class="container">
+        <h2>Тарифы</h2>
+        <div class="pricing-cards">
+            <div class="card">
                 <h3>Старт</h3>
-                <div class="price">5 000 ₽ <span>разово</span></div>
+                <div class="price">0 ₽</div>
+                <p>100 сообщений/мес</p>
                 <ul>
-                    <li>Бот для Telegram или WhatsApp</li>
-                    <li>До 500 сообщений в месяц</li>
-                    <li>Базовые сценарии</li>
-                    <li>Настройка за 3 дня</li>
+                    <li><i data-lucide="check"></i> Telegram-бот</li>
+                    <li><i data-lucide="check"></i> Базовые ответы</li>
+                    <li><i data-lucide="check"></i> Без CRM</li>
                 </ul>
-                <a href="https://t.me/Michail7874" class="btn btn-outline">Заказать</a>
+                <a href="https://t.me/SoulCodeAssistant_bot" class="button">Начать</a>
             </div>
-            <div class="plan featured">
+            <div class="card featured">
                 <h3>Бизнес</h3>
-                <div class="price">15 000 ₽ <span>разово</span></div>
+                <div class="price">4 900 ₽/мес</div>
+                <p>Безлимит сообщений</p>
                 <ul>
-                    <li>Бот для сайта + мессенджеры</li>
-                    <li>До 5 000 сообщений в месяц</li>
-                    <li>Интеграция с CRM</li>
-                    <li>AI-модель под ваш стиль</li>
-                    <li>Настройка за 7 дней</li>
+                    <li><i data-lucide="check"></i> Все мессенджеры</li>
+                    <li><i data-lucide="check"></i> ИИ-ответы</li>
+                    <li><i data-lucide="check"></i> CRM + оплаты</li>
+                    <li><i data-lucide="check"></i> Приоритетная поддержка</li>
                 </ul>
-                <a href="https://t.me/Michail7874" class="btn">Заказать</a>
+                <a href="https://t.me/SoulCodeAssistant_bot" class="button">Подключить</a>
             </div>
-            <div class="plan">
-                <h3>Премиум</h3>
-                <div class="price">30 000 ₽ <span>разово</span></div>
+            <div class="card">
+                <h3>Корпорация</h3>
+                <div class="price">по запросу</div>
+                <p>Индивидуальное решение</p>
                 <ul>
-                    <li>Мультиканальный бот</li>
-                    <li>Безлимит сообщений</li>
-                    <li>Голосовой AI-ассистент</li>
-                    <li>Персональная модель</li>
-                    <li>Настройка за 14 дней</li>
+                    <li><i data-lucide="check"></i> Кастомный ИИ</li>
+                    <li><i data-lucide="check"></i> Интеграция с 1С</li>
+                    <li><i data-lucide="check"></i> Выделенный сервер</li>
                 </ul>
-                <a href="https://t.me/Michail7874" class="btn btn-outline">Заказать</a>
+                <a href="https://t.me/SoulCodeAssistant_bot" class="button">Обсудить</a>
             </div>
         </div>
     </div>
 </section>
 
-<section class="cta" id="contact">
-    <div class="w">
-        <h2>Хотите бота?</h2>
-        <p>Напишите — за 2 часа скажу, какой тариф вам нужен, и покажу демо на вашем примере.</p>
-        <a href="https://t.me/Michail7874" class="btn">Написать в Telegram</a>
-        <div style="margin-top:2rem;font-size:1rem;color:var(--muted);">Telegram: @Michail7874 &nbsp;·&nbsp; WhatsApp: +7 921 933-22-14 &nbsp;·&nbsp; Email: ammstudiospb78@gmail.com</div>
+<!-- Кейсы -->
+<section class="cases">
+    <div class="container">
+        <h2>Кейсы</h2>
+        <div class="case-cards">
+            <div class="case">
+                <img src="img/salon.jpg" alt="Салон красоты">
+                <h3>Салон красоты «Аврора»</h3>
+                <p>Бот записывает клиентов, принимает оплаты, напоминает о визите. Выручка +340% за 2 месяца.</p>
+            </div>
+            <div class="case">
+                <img src="img/stomatologia.jpg" alt="Стоматология">
+                <h3>Стоматология «Улыбка»</h3>
+                <p>Бот отвечает на вопросы, записывает на приём, собирает отзывы. Администратор уволен — бот работает 24/7.</p>
+            </div>
+            <div class="case">
+                <img src="img/avtoservis.jpg" alt="Автосервис">
+                <h3>Автосервис «Мотор»</h3>
+                <p>Бот принимает заявки на ремонт, считает стоимость, напоминает о ТО. Загрузка бокса +180%.</p>
+            </div>
+        </div>
     </div>
 </section>
 
-<footer>
-    <div class="w">
-        <p>© 2026 AMM Studio · AI-боты для бизнеса · Санкт-Петербург</p>
-        <p style="margin-top:.5rem;"><a href="https://t.me/Michail7874">@Michail7874</a> &nbsp;·&nbsp; <a href="mailto:ammstudiospb78@gmail.com">ammstudiospb78@gmail.com</a></p>
+<!-- CTA -->
+<section class="final-cta">
+    <div class="container">
+        <h2>Готовы автоматизировать бизнес?</h2>
+        <p>Напишите нам. Расскажите о вашем бизнесе — мы предложим решение.</p>
+        <a href="https://t.me/SoulCodeAssistant_bot" class="cta-button">Написать в Telegram</a>
     </div>
-<div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border, rgba(255,255,255,0.1)); font-size: 0.85rem; color: var(--muted, #888); line-height: 1.6; text-align: center;">
-    <strong>Реквизиты:</strong><br>
-    Индивидуальный предприниматель Матвеев Илья Петрович<br>
-    ИНН: 780532053853<br>
-    Р/с: 40802810220001245637 в ООО "Банк Точка"<br>
-    БИК: 044525104 · К/с: 30101810745374525104
-</div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p>ИП Матвеев Илья Петрович · ИНН 780532053853</p>
+        <p>+7 953 147-99-31 · <a href="https://t.me/Michail7874" target="_blank" rel="noopener">@Michail7874</a></p>
+    </div>
 </footer>
 
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>lucide.createIcons();</script>
 </body>
 </html>
