@@ -3,309 +3,441 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI-боты для бизнеса</title>
-    <meta name="description" content="AI-боты для бизнеса. Клиент пишет в 3 часа ночи — утром у вас готовая заявка. Вы спите — бот продаёт.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>AI-боты для бизнеса — Продажи 24/7</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-    :root {
-        --bg: #0a0a0a;
-        --bg-card: #1a1a1a;
-        --purple: #9B59B6;
-        --purple-dark: #8E44AD;
-        --text: #e0e0e0;
-        --muted: #888888;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-        background: var(--bg);
-        color: var(--text);
-        font-family: 'Inter', sans-serif;
-        font-size: 1.15rem;
-        line-height: 1.7;
-    }
-    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-    section { padding: 4rem 0; }
+        :root {
+            --bg: #0a0a0f;
+            --surface: #14141f;
+            --accent: #6c5ce7;
+            --accent-glow: #a29bfe;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --border: #2a2a3a;
+            --success: #00b894;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
-    .hero {
-        background: linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 100%);
-        text-align: center;
-        padding: 6rem 0;
-    }
-    .hero h1 {
-        font-size: 3.5rem;
-        margin-bottom: 1rem;
-        background: linear-gradient(135deg, #9B59B6, #8E44AD);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-    .subtitle {
-        font-size: 1.5rem;
-        color: var(--muted);
-        margin-bottom: 2rem;
-    }
-    .cta-button {
-        display: inline-block;
-        padding: 1rem 2rem;
-        background: linear-gradient(135deg, #9B59B6, #8E44AD);
-        color: white;
-        text-decoration: none;
-        border-radius: 8px;
-        font-weight: 600;
-        transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .cta-button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 30px rgba(155, 89, 182, 0.5);
-    }
+        /* HERO */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at 50% 0%, rgba(108, 92, 231, 0.15) 0%, transparent 70%);
+            padding: 80px 0;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, var(--accent-glow) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        .hero .badge {
+            display: inline-block;
+            background: rgba(108, 92, 231, 0.2);
+            color: var(--accent-glow);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(108, 92, 231, 0.3);
+        }
 
-    .how-it-works { background: var(--bg); }
-    .steps {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 2rem;
-        margin-top: 2rem;
-    }
-    .step {
-        background: var(--bg-card);
-        padding: 2rem;
-        border-radius: 12px;
-        border: 1px solid rgba(155, 89, 182, 0.3);
-        transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .step:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 10px 30px rgba(155, 89, 182, 0.3);
-    }
-    .icon {
-        width: 48px;
-        height: 48px;
-        color: var(--purple);
-        margin-bottom: 1rem;
-    }
+        /* CTA BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 0 30px rgba(108, 92, 231, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 50px rgba(108, 92, 231, 0.6);
+            background: #7d6ef0;
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
 
-    .pricing { background: linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 100%); }
-    .pricing-cards {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 2rem;
-        margin-top: 2rem;
-    }
-    .card {
-        background: var(--bg-card);
-        padding: 2rem;
-        border-radius: 12px;
-        border: 1px solid rgba(155, 89, 182, 0.3);
-        text-align: center;
-    }
-    .card.featured {
-        border: 2px solid var(--purple);
-        transform: scale(1.05);
-    }
-    .price {
-        font-size: 2.5rem;
-        font-weight: 700;
-        color: var(--purple);
-        margin: 1rem 0;
-    }
-    .card ul {
-        list-style: none;
-        margin: 2rem 0;
-        text-align: left;
-    }
-    .card ul li {
-        padding: 0.5rem 0;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-    }
-    .card ul li i { color: var(--purple); }
-    .button {
-        display: inline-block;
-        padding: 0.75rem 1.5rem;
-        background: var(--purple);
-        color: white;
-        text-decoration: none;
-        border-radius: 8px;
-        font-weight: 600;
-        transition: background 0.3s;
-    }
-    .button:hover { background: var(--purple-dark); }
+        /* SECTIONS */
+        section { padding: 100px 0; }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .section-sub {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 60px;
+        }
 
-    .cases { background: var(--bg); }
-    .case-cards {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 2rem;
-        margin-top: 2rem;
-    }
-    .case {
-        background: var(--bg-card);
-        border-radius: 12px;
-        overflow: hidden;
-        border: 1px solid rgba(155, 89, 182, 0.3);
-    }
-    .case img {
-        width: 100%;
-        height: 200px;
-        object-fit: cover;
-    }
-    .case h3 {
-        padding: 1rem 1rem 0.5rem;
-        color: var(--purple);
-    }
-    .case p {
-        padding: 0 1rem 1rem;
-        color: var(--muted);
-    }
+        /* STEPS */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .step-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .step-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(108, 92, 231, 0.1);
+        }
+        .step-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(108, 92, 231, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: var(--accent-glow);
+        }
+        .step-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        .step-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
 
-    .final-cta {
-        background: linear-gradient(135deg, #1a0a1a 0%, #0a0a0a 100%);
-        text-align: center;
-        padding: 6rem 0;
-    }
-    .final-cta h2 { margin-bottom: 1rem; }
-    .final-cta p { color: var(--muted); margin-bottom: 2rem; }
+        /* PRICING */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            align-items: stretch;
+        }
+        .pricing-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .pricing-card.featured {
+            border-color: var(--accent);
+            box-shadow: 0 0 40px rgba(108, 92, 231, 0.15);
+        }
+        .pricing-card.featured::before {
+            content: "ХИТ";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: #fff;
+            padding: 4px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .pricing-card .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        .pricing-card .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+        .pricing-card ul {
+            list-style: none;
+            flex-grow: 1;
+            margin-bottom: 30px;
+        }
+        .pricing-card ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .pricing-card ul li i {
+            color: var(--success);
+            margin-right: 10px;
+        }
 
-    footer {
-        background: var(--bg-card);
-        padding: 2rem 0;
-        text-align: center;
-        color: var(--muted);
-        font-size: 0.9rem;
-    }
-    footer a { color: var(--purple); text-decoration: none; }
+        /* CASES */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .case-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+        .case-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+        .case-card .metric {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--success);
+            margin-bottom: 10px;
+        }
+        .case-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .case-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
 
-    @media (max-width: 640px) {
-        .hero h1 { font-size: 2.4rem; }
-        .subtitle { font-size: 1.15rem; }
-        .card.featured { transform: none; }
-    }
+        /* FORM */
+        .form-section {
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 60px 40px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .form-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+        .form-section p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+        .form-group {
+            display: flex;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .form-group input {
+            flex: 1;
+            padding: 16px 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+        }
+        .form-group input:focus {
+            border-color: var(--accent);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .form-group { flex-direction: column; }
+            .section-title { font-size: 1.8rem; }
+        }
     </style>
 </head>
 <body>
 
-<!-- Hero -->
-<section class="hero">
-    <div class="container">
-        <h1>AI-боты для бизнеса</h1>
-        <p class="subtitle">Клиент пишет в 3 часа ночи — утром у вас готовая заявка. Вы спите — бот продаёт.</p>
-        <a href="https://t.me/SoulCodeAssistant_bot" class="cta-button">Попробовать бесплатно</a>
-    </div>
-</section>
-
-<!-- Как это работает -->
-<section class="how-it-works">
-    <div class="container">
-        <h2>Как это работает</h2>
-        <div class="steps">
-            <div class="step">
-                <i data-lucide="message-circle" class="icon"></i>
-                <h3>1. Клиент пишет</h3>
-                <p>В Telegram, WhatsApp, ВК — куда угодно. Бот отвечает мгновенно, 24/7.</p>
-            </div>
-            <div class="step">
-                <i data-lucide="brain" class="icon"></i>
-                <h3>2. ИИ понимает</h3>
-                <p>Не шаблонные ответы. Бот читает вопрос, понимает контекст, даёт точный ответ.</p>
-            </div>
-            <div class="step">
-                <i data-lucide="credit-card" class="icon"></i>
-                <h3>3. Клиент платит</h3>
-                <p>Бот принимает оплату, оформляет заявку, передаёт в CRM. Вы получаете деньги.</p>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="badge"><i class="fas fa-bolt"></i> Работает 24/7 без выходных</div>
+            <h1>Клиент пишет в 3 часа ночи.<br>Утром у вас готовая заявка.</h1>
+            <p>Вы спите — бот продаёт. Вы отдыхаете — бот работает. Вы живёте — бот зарабатывает.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#contact" class="btn btn-primary"><i class="fas fa-rocket"></i> Попробовать бесплатно</a>
+                <a href="#pricing" class="btn btn-outline">Смотреть тарифы</a>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- Тарифы -->
-<section class="pricing">
-    <div class="container">
-        <h2>Тарифы</h2>
-        <div class="pricing-cards">
-            <div class="card">
-                <h3>Старт</h3>
-                <div class="price">0 ₽</div>
-                <p>100 сообщений/мес</p>
-                <ul>
-                    <li><i data-lucide="check"></i> Telegram-бот</li>
-                    <li><i data-lucide="check"></i> Базовые ответы</li>
-                    <li><i data-lucide="check"></i> Без CRM</li>
-                </ul>
-                <a href="https://t.me/SoulCodeAssistant_bot" class="button">Начать</a>
-            </div>
-            <div class="card featured">
-                <h3>Бизнес</h3>
-                <div class="price">4 900 ₽/мес</div>
-                <p>Безлимит сообщений</p>
-                <ul>
-                    <li><i data-lucide="check"></i> Все мессенджеры</li>
-                    <li><i data-lucide="check"></i> ИИ-ответы</li>
-                    <li><i data-lucide="check"></i> CRM + оплаты</li>
-                    <li><i data-lucide="check"></i> Приоритетная поддержка</li>
-                </ul>
-                <a href="https://t.me/SoulCodeAssistant_bot" class="button">Подключить</a>
-            </div>
-            <div class="card">
-                <h3>Корпорация</h3>
-                <div class="price">по запросу</div>
-                <p>Индивидуальное решение</p>
-                <ul>
-                    <li><i data-lucide="check"></i> Кастомный ИИ</li>
-                    <li><i data-lucide="check"></i> Интеграция с 1С</li>
-                    <li><i data-lucide="check"></i> Выделенный сервер</li>
-                </ul>
-                <a href="https://t.me/SoulCodeAssistant_bot" class="button">Обсудить</a>
+    <!-- HOW IT WORKS -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Как это работает</h2>
+            <p class="section-sub">Три шага до автоматических продаж</p>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon"><i class="fas fa-comment-dots"></i></div>
+                    <h3>1. Клиент пишет</h3>
+                    <p>В Telegram, WhatsApp, ВК — куда угодно. Бот отвечает мгновенно, 24/7.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon"><i class="fas fa-brain"></i></div>
+                    <h3>2. ИИ понимает</h3>
+                    <p>Не шаблонные ответы. Бот читает вопрос, понимает контекст, даёт точный ответ.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon"><i class="fas fa-credit-card"></i></div>
+                    <h3>3. Клиент платит</h3>
+                    <p>Бот принимает оплату, оформляет заявку, передаёт в CRM. Вы получаете деньги.</p>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- Кейсы -->
-<section class="cases">
-    <div class="container">
-        <h2>Кейсы</h2>
-        <div class="case-cards">
-            <div class="case">
-                <img src="img/salon.jpg" alt="Салон красоты">
-                <h3>Салон красоты «Аврора»</h3>
-                <p>Бот записывает клиентов, принимает оплаты, напоминает о визите. Выручка +340% за 2 месяца.</p>
-            </div>
-            <div class="case">
-                <img src="img/stomatologia.jpg" alt="Стоматология">
-                <h3>Стоматология «Улыбка»</h3>
-                <p>Бот отвечает на вопросы, записывает на приём, собирает отзывы. Администратор уволен — бот работает 24/7.</p>
-            </div>
-            <div class="case">
-                <img src="img/avtoservis.jpg" alt="Автосервис">
-                <h3>Автосервис «Мотор»</h3>
-                <p>Бот принимает заявки на ремонт, считает стоимость, напоминает о ТО. Загрузка бокса +180%.</p>
+    <!-- PRICING -->
+    <section id="pricing" style="background: #0d0d15;">
+        <div class="container">
+            <h2 class="section-title">Тарифы</h2>
+            <p class="section-sub">Начните бесплатно. Масштабируйтесь по мере роста.</p>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Старт</h3>
+                    <div class="price">0 ₽ <span>/мес</span></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> 100 сообщений/мес</li>
+                        <li><i class="fas fa-check"></i> Telegram-бот</li>
+                        <li><i class="fas fa-check"></i> Базовые ответы</li>
+                        <li><i class="fas fa-times" style="color: #555;"></i> Без CRM</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" style="justify-content: center;">Начать</a>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>Бизнес</h3>
+                    <div class="price">4 900 ₽ <span>/мес</span></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Безлимит сообщений</li>
+                        <li><i class="fas fa-check"></i> Все мессенджеры</li>
+                        <li><i class="fas fa-check"></i> ИИ-ответы</li>
+                        <li><i class="fas fa-check"></i> CRM + оплаты</li>
+                        <li><i class="fas fa-check"></i> Приоритетная поддержка</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="justify-content: center;">Выбрать</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Корпорация</h3>
+                    <div class="price" style="font-size: 2rem;">По запросу</div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Индивидуальное решение</li>
+                        <li><i class="fas fa-check"></i> Кастомный ИИ</li>
+                        <li><i class="fas fa-check"></i> Интеграция с 1С</li>
+                        <li><i class="fas fa-check"></i> Выделенный сервер</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" style="justify-content: center;">Обсудить</a>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- CTA -->
-<section class="final-cta">
-    <div class="container">
-        <h2>Готовы автоматизировать бизнес?</h2>
-        <p>Напишите нам. Расскажите о вашем бизнесе — мы предложим решение.</p>
-        <a href="https://t.me/SoulCodeAssistant_bot" class="cta-button">Написать в Telegram</a>
-    </div>
-</section>
+    <!-- CASES -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Кейсы</h2>
+            <p class="section-sub">Результаты, которые говорят сами за себя</p>
+            <div class="cases-grid">
+                <div class="case-card">
+                    <div class="metric">+340%</div>
+                    <h4>Салон красоты «Аврора»</h4>
+                    <p>Бот записывает клиентов, принимает оплаты, напоминает о визите. Выручка выросла за 2 месяца.</p>
+                </div>
+                <div class="case-card">
+                    <div class="metric">24/7</div>
+                    <h4>Стоматология «Улыбка»</h4>
+                    <p>Бот отвечает на вопросы, записывает на приём, собирает отзывы. Администратор уволен — бот работает без больничных.</p>
+                </div>
+                <div class="case-card">
+                    <div class="metric">+180%</div>
+                    <h4>Автосервис «Мотор»</h4>
+                    <p>Бот принимает заявки на ремонт, считает стоимость, напоминает о ТО. Загрузка бокса выросла.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- Footer -->
-<footer>
-    <div class="container">
-        <p>ИП Матвеев Илья Петрович · ИНН 780532053853</p>
-        <p>+7 953 147-99-31 · <a href="https://t.me/Michail7874" target="_blank" rel="noopener">@Michail7874</a></p>
-    </div>
-</footer>
+    <!-- FORM -->
+    <section id="contact">
+        <div class="container">
+            <div class="form-section">
+                <h2>Готовы автоматизировать бизнес?</h2>
+                <p>Оставьте заявку — мы свяжемся и предложим решение под ваш бизнес.</p>
+                <form action="https://formsubmit.co/ammstudiospb78@gmail.com" method="POST">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_subject" value="Заявка с сайта AI-боты">
+                    <div class="form-group">
+                        <input type="text" name="Имя" placeholder="Ваше имя" required>
+                        <input type="tel" name="Телефон" placeholder="Телефон или Telegram" required>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </form>
+                <p style="margin-top: 20px; font-size: 0.9rem;">Или напишите нам напрямую в <a href="https://t.me/Michail7874" style="color: var(--accent-glow);">Telegram</a></p>
+            </div>
+        </div>
+    </section>
 
-<script src="https://unpkg.com/lucide@latest"></script>
-<script>lucide.createIcons();</script>
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>© 2026 AI-боты для бизнеса. ИП Матвеев И.П. ИНН 780532053853</p>
+            <p style="margin-top: 10px;">Работаем удалённо по всей России.</p>
+        </div>
+    </footer>
+
 </body>
 </html>
