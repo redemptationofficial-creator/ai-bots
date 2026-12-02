@@ -152,6 +152,66 @@
             font-size: 0.95rem;
         }
 
+        /* TRUST GRID */
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+        .trust-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .trust-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.1);
+        }
+        .trust-card i {
+            font-size: 1.8rem;
+            color: var(--accent-glow);
+            margin-bottom: 14px;
+        }
+        .trust-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+        .trust-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* BOT LINKS */
+        .bot-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .bot-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .bot-link:hover {
+            border-color: var(--accent);
+            color: var(--accent-glow);
+            transform: translateY(-3px);
+        }
+
         /* PRICING */
         .pricing-grid {
             display: grid;
@@ -311,8 +371,12 @@
             <h1>Клиент пишет в 3 часа ночи.<br>Утром у вас готовая заявка.</h1>
             <p>Вы спите — бот продаёт. Вы отдыхаете — бот работает. Вы живёте — бот зарабатывает.</p>
             <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
-                <a href="#contact" class="btn btn-primary"><i class="fas fa-rocket"></i> Попробовать бесплатно</a>
-                <a href="#pricing" class="btn btn-outline">Смотреть тарифы</a>
+                <a href="https://t.me/SoulCodeAssistant_bot" class="btn btn-primary" target="_blank" rel="noopener"><i class="fas fa-robot"></i> Запустить бота</a>
+                <a href="https://t.me/AMMBots_bot" class="btn btn-outline" target="_blank" rel="noopener"><i class="fas fa-paper-plane"></i> Написать боту</a>
+            </div>
+            <div class="bot-links" style="margin-top: 20px;">
+                <a href="https://t.me/SoulCodeAssistant_bot" class="bot-link" target="_blank" rel="noopener"><i class="fab fa-telegram-plane"></i> @SoulCodeAssistant_bot</a>
+                <a href="https://t.me/AMMBots_bot" class="bot-link" target="_blank" rel="noopener"><i class="fab fa-telegram-plane"></i> @AMMBots_bot</a>
             </div>
         </div>
     </section>
@@ -337,6 +401,36 @@
                     <div class="step-icon"><i class="fas fa-credit-card"></i></div>
                     <h3>3. Клиент платит</h3>
                     <p>Бот принимает оплату, оформляет заявку, передаёт в CRM. Вы получаете деньги.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST GRID -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Почему нам доверяют</h2>
+            <p class="section-sub">Боты, которые уже продают за тысячи бизнесов</p>
+            <div class="trust-grid">
+                <div class="trust-card">
+                    <i class="fas fa-clock"></i>
+                    <h4>Отвечает за 3 секунды</h4>
+                    <p>Клиент не успевает уйти к конкуренту — бот отвечает мгновенно, 24/7.</p>
+                </div>
+                <div class="trust-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Работает без выходных</h4>
+                    <p>Не болеет, не берёт отпуск, никогда не «перезвонит позже».</p>
+                </div>
+                <div class="trust-card">
+                    <i class="fas fa-robot"></i>
+                    <h4>ИИ, а не скрипт</h4>
+                    <p>Понимает вопрос клиента, а не кликает по кнопкам шаблона.</p>
+                </div>
+                <div class="trust-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Заявки в CRM</h4>
+                    <p>Каждый диалог — готовая заявка с контактом. Продажи не теряются.</p>
                 </div>
             </div>
         </div>
