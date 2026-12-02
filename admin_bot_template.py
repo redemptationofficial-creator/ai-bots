@@ -226,7 +226,7 @@ def main() -> None:
     init_db()
     req = SyncHTTPXRequest(timeout=90.0)
     log.info("прокси не нужен: sync-httpx + DNS-обход")
-    app = Application.builder().token(BOT_TOKEN).request(req).post_init(post_init).build()
+    app = Application.builder().token(BOT_TOKEN).request(req).get_updates_request(req).post_init(post_init).build()
 
     conv = ConversationHandler(
         entry_points=[CommandHandler("start", cmd_start)],
