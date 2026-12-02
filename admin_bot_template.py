@@ -36,6 +36,8 @@ def _tg_resolver(host, port, family=0, type_sock=0, proto=0, flags=0):
 
 socket.getaddrinfo = _tg_resolver
 
+_LOCK_SOCK = None
+
 
 class SyncHTTPXRequest(BaseRequest):
     """Синхронный httpx-клиент в потоке — обходит блокировку async-anyio из РФ."""
@@ -105,8 +107,18 @@ if not BOT_TOKEN:
 if not ADMIN_CHAT_ID:
     raise SystemExit("ADMIN_CHAT_ID не задан.")
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s")
 log = logging.getLogger("salesbot")
+log.propagate = False
+log.setLevel(logging.INFO)
+_fh = logging.FileHandler(Path(__file__).resolve().parent / "salesbot.log", encoding="utf-8")
+_fmt = logging.Formatter("%(asctime)s | %(levelname)s | %(message)s")
+_fh.setFormatter(_fmt)
+log.addHandler(_fh)
+# дублировать в stdout (для терминального запуска)
+log.addHandler(logging.StreamHandler())
+# HTTP-цикл (httpx) — тоже в salesbot.log для проверки поллинга
+logging.getLogger("httpx").addHandler(_fh)
+logging.getLogger("httpx").setLevel(logging.INFO)
 
 # --- FSM-состояния ---
 BUSINESS, CLIENTS, PROBLEM, TARIFF, CONTACT = range(5)
@@ -222,7 +234,21 @@ async def post_init(app: Application) -> None:
     log.info("Бот запущен: @%s (id=%s)", me.username, me.id)
 
 
+def acquire_single_instance() -> None:
+    """Защита от дублей: держим локальный порт. Второй инстанс выходит."""
+    global _LOCK_SOCK
+    import socket as _sock
+    s = _sock.socket(_sock.AF_INET, _sock.SOCK_STREAM)
+    try:
+        s.bind(("127.0.0.1", 8765))
+        s.listen(1)
+        _LOCK_SOCK = s
+    except OSError:
+        raise SystemExit("Бот уже запущен (порт 8765 занят). Дубль не поднимаю.")
+
+
 def main() -> None:
+    acquire_single_instance()
     init_db()
     req = SyncHTTPXRequest(timeout=90.0)
     log.info("прокси не нужен: sync-httpx + DNS-обход")
